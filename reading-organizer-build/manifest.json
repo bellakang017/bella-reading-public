@@ -1,0 +1,17 @@
+{
+    "manifest_version": 3,
+    "name": "Bella's Reading Archive",
+    "version": "1.0.0",
+    "description": "A curated space for your reading list and inspirations.",
+    "icons": {
+        "128": "favicon.png"
+    },
+    "action": {
+        "default_popup": "index.html",
+        "default_icon": "favicon.png",
+        "default_title": "Open Bella's Archive"
+    },
+    "permissions": [
+        "storage"
+    ]
+}

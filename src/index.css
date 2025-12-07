@@ -1,0 +1,345 @@
+/* Google Fonts Import: Playfair Display & Inter (and others if needed) */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Roboto+Slab:wght@500&display=swap');
+
+:root {
+  /* Cozy Strawberry Chocolate Stationery Palette (Light Mode) */
+  --bg-color: #FFF5F8;
+  /* Pale Pink Canvas */
+  --bg-pattern: linear-gradient(90deg, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(180deg, var(--grid-color) 1px, transparent 1px);
+  --card-bg: #FFFFFF;
+
+  --text-main: #4B1535;
+  /* Brown Chocolate */
+  --text-secondary: #71557A;
+  /* Old Lavender */
+  --text-active: #3A345B;
+  /* Jacarta */
+
+  --card-border: #D183A9;
+  /* Middle Purple */
+  --grid-color: #F3C8DD;
+  /* Queen Pink */
+
+  --accent-main: #F3C8DD;
+  --accent-text: #4B1535;
+
+  /* Shadows - Soft Gravity */
+  --shadow-sm: 0 4px 12px rgba(75, 21, 53, 0.08);
+  --shadow-md: 0 10px 30px rgba(75, 21, 53, 0.12);
+
+  /* Fonts */
+  --font-serif: 'Lora', serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+/* 🌙 Deep Rose Chocolate (Dark Mode) */
+body.dark-mode {
+  --bg-color: #1F0B15;
+  /* Deep rich chocolate/plum base */
+  --bg-pattern: linear-gradient(90deg, rgba(209, 131, 169, 0.1) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(209, 131, 169, 0.1) 1px, transparent 1px);
+  --grid-color: rgba(209, 131, 169, 0.15);
+  /* Faint Middle Purple for grid */
+
+  --card-bg: #4B1535;
+  /* Brown Chocolate Card */
+  --card-border: #71557A;
+  /* Old Lavender Border */
+
+  --text-main: #F3C8DD;
+  /* Queen Pink Text */
+  --text-secondary: #EFC3CA;
+  /* Soft Pinkish Grey */
+  --text-active: #FFFFFF;
+  /* White for active elements */
+
+  --accent-main: #71557A;
+  /* Old Lavender for accents */
+  --accent-text: #F3C8DD;
+
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  background-image: var(--bg-pattern);
+  background-size: 40px 40px;
+  /* Grid Paper Size */
+  color: var(--text-main);
+  font-style: normal;
+  /* No Italics Global */
+  transition: background-color 0.3s ease, color 0.3s ease;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pixelart {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 🖥️ DESKTOP DEFAULT STYLES (Moved from Inline) */
+/* -------------------------------------------------------------------------- */
+
+.app-title {
+  font-size: 4rem;
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+  color: var(--text-main);
+  text-shadow: 2px 2px 0px rgba(209, 131, 169, 0.2);
+  letter-spacing: -0.03em;
+  font-family: var(--font-serif);
+  position: relative;
+  z-index: 1;
+  line-height: 1.2;
+}
+
+.quote-bubble {
+  background: var(--card-bg);
+  padding: 2rem 3rem;
+  border-radius: 3rem;
+  border: 2px solid var(--card-border);
+  margin-bottom: 4rem;
+  box-shadow: var(--shadow-sm);
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  text-align: center;
+}
+
+.quote-bubble p {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--text-main);
+  line-height: 1.6;
+  font-style: normal;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 📱 EXTENSION / MOBILE POPUP FORCE OVERRIDES */
+/* -------------------------------------------------------------------------- */
+/* 
+   We use @media to automatically trigger this when width is small (<500px).
+   This ensures it works even if React doesn't detect the extension environment.
+*/
+@media (max-width: 500px) {
+
+  /* 1. Force Container Size */
+  body {
+    width: 380px !important;
+    min-height: 600px !important;
+    padding: 12px 16px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    background-size: 20px 20px !important;
+  }
+
+  #root {
+    width: 100% !important;
+  }
+
+  #root>div {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* 2. Fix the Giant Title */
+  .app-title {
+    font-size: 24px !important;
+    /* Fixed Small Size */
+    line-height: 1.2 !important;
+    margin-bottom: 8px !important;
+    white-space: nowrap !important;
+    /* Force single line */
+    text-shadow: none !important;
+  }
+
+  /* 3. Fix the Header */
+  .app-header {
+    margin-bottom: 12px !important;
+    flex-direction: column !important;
+  }
+
+  /* 4. Fix the Quote Bubble */
+  .quote-bubble {
+    padding: 12px 16px !important;
+    margin-bottom: 16px !important;
+    border-radius: 16px !important;
+    border-width: 1px !important;
+    max-width: 100% !important;
+  }
+
+  .quote-bubble p {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    font-weight: 500 !important;
+  }
+
+  /* 5. Compact Search Bar */
+  .search-container {
+    margin-bottom: 12px !important;
+  }
+
+  .search-container input {
+    padding: 8px 12px 8px 36px !important;
+    font-size: 13px !important;
+    height: 38px !important;
+  }
+
+  .search-container svg {
+    width: 16px !important;
+    height: 16px !important;
+    left: 10px !important;
+  }
+
+  /* 6. Filter Icons (App Dock) */
+  .filter-container {
+    gap: 14px !important;
+    /* Opened up space */
+    margin-bottom: 24px !important;
+  }
+
+  /* Select direct children divs of filter-container */
+  .filter-container>div {
+    gap: 4px !important;
+  }
+
+  .filter-container button {
+    width: 44px !important;
+    /* Bigger clickable area */
+    height: 44px !important;
+    border-radius: 12px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .filter-container img {
+    width: 28px !important;
+    /* Bigger visible icon */
+    height: 28px !important;
+  }
+
+  /* Show Text Labels in Popup */
+  .filter-container span {
+    display: block !important;
+    font-size: 10px !important;
+    /* Slightly larger text */
+    font-weight: 700 !important;
+    color: var(--text-main) !important;
+    text-align: center !important;
+    width: 100% !important;
+    margin-top: 4px !important;
+    /* More breathing room */
+  }
+
+  /* 7. Masonry Grid (Single Column) */
+  .masonry-grid {
+    column-count: 1 !important;
+    column-gap: 0 !important;
+    padding: 0 !important;
+  }
+
+  .masonry-grid>div {
+    margin-bottom: 12px !important;
+  }
+
+  /* 8. FAB Buttons (Scale Down) */
+
+  /* Bird (Dark Mode) */
+  button[title="Toggle Dark Mode"] {
+    top: 10px !important;
+    right: 10px !important;
+    width: 36px !important;
+    height: 36px !important;
+    border-width: 2px !important;
+  }
+
+  button[title="Toggle Dark Mode"] img {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  /* Bottom Right Cluster */
+  div[style*="bottom"][style*="right"] {
+    bottom: 10px !important;
+    right: 10px !important;
+    gap: 8px !important;
+    align-items: flex-end !important;
+  }
+
+  /* Save/Load Circles */
+  div[style*="bottom"] button[title="Save"],
+  div[style*="bottom"] button[title="Load"] {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  div[style*="bottom"] button[title="Save"] img,
+  div[style*="bottom"] button[title="Load"] img {
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  /* Doll/Add Button */
+  div[style*="bottom"] button[title="Add New Entry"] {
+    width: 50px !important;
+    height: 50px !important;
+    border-width: 2px !important;
+  }
+
+  div[style*="bottom"] button[title="Add New Entry"] img {
+    width: 35px !important;
+    height: 35px !important;
+  }
+
+  /* Labels under FABs */
+  .fab-label {
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    margin-top: 2px !important;
+    text-shadow: none !important;
+  }
+}
+
+
+/* Washi Tape Effect */
+.washi-tape {
+  position: absolute;
+  top: -10px;
+  /* Peak out top */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 20px;
+  background-color: rgba(209, 131, 169, 0.3);
+  /* Middle Purple Tape */
+  opacity: 0.8;
+  mask-image: url("data:image/svg+xml,%3Csvg width='100%25' height='100%25' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0 L100 0 L95 100 L5 100 Z' fill='black'/%3E%3C/svg%3E");
+  /* Simple CSS Mask approximation or use solid color with rotation */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  pointer-events: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
